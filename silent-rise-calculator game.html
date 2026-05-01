@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Silent Rise — ماشین حساب بازی</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #E8C96A;
+    --gold-dim: #8B6914;
+    --black: #0A0A0A;
+    --dark: #111111;
+    --card: #161616;
+    --border: #2A2A2A;
+    --text: #E8E8E8;
+    --muted: #666;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--black);
+    color: var(--text);
+    font-family: 'Vazirmatn', sans-serif;
+    min-height: 100vh;
+    padding: 24px 16px 60px;
+    background-image: 
+      radial-gradient(ellipse 80% 40% at 50% -10%, rgba(201,168,76,0.08) 0%, transparent 60%);
+  }
+
+  /* Header */
+  .header {
+    text-align: center;
+    margin-bottom: 32px;
+    animation: fadeDown 0.6s ease both;
+  }
+
+  .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 6px;
+  }
+
+  .logo-crown {
+    font-size: 22px;
+  }
+
+  .logo-text {
+    font-size: 22px;
+    font-weight: 900;
+    letter-spacing: 3px;
+    color: var(--gold);
+    text-transform: uppercase;
+  }
+
+  .subtitle {
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  /* Tabs */
+  .tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 24px;
+    animation: fadeDown 0.6s 0.1s ease both;
+  }
+
+  .tab {
+    padding: 14px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: var(--muted);
+    font-family: 'Vazirmatn', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: center;
+  }
+
+  .tab.active {
+    border-color: var(--gold);
+    color: var(--gold);
+    background: rgba(201,168,76,0.08);
+  }
+
+  /* Card */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px;
+    margin-bottom: 16px;
+    animation: fadeUp 0.5s 0.2s ease both;
+  }
+
+  .card-title {
+    font-size: 11px;
+    color: var(--gold-dim);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    font-weight: 700;
+  }
+
+  /* Platform selector */
+  .platform-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+
+  .platform-btn {
+    padding: 12px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--muted);
+    font-family: 'Vazirmatn', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: center;
+  }
+
+  .platform-btn.active {
+    border-color: var(--gold);
+    color: var(--gold);
+    background: rgba(201,168,76,0.1);
+  }
+
+  /* Input */
+  .input-group {
+    margin-bottom: 16px;
+  }
+
+  .input-label {
+    display: block;
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 8px;
+    font-weight: 500;
+  }
+
+  .input-wrap {
+    position: relative;
+  }
+
+  .input-field {
+    width: 100%;
+    background: #1C1C1C;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 13px 48px 13px 16px;
+    color: var(--text);
+    font-family: 'Vazirmatn', sans-serif;
+    font-size: 16px;
+    font-weight: 500;
+    outline: none;
+    transition: border-color 0.2s;
+    direction: ltr;
+    text-align: right;
+  }
+
+  .input-field:focus { border-color: var(--gold); }
+  .input-field::placeholder { color: #333; }
+
+  .input-unit {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 11px;
+    color: var(--muted);
+    font-weight: 600;
+  }
+
+  /* Demand selector */
+  .demand-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 6px;
+    margin-bottom: 16px;
+  }
+
+  .demand-btn {
+    padding: 10px 6px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--muted);
+    font-family: 'Vazirmatn', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: center;
+  }
+
+  .demand-btn.active {
+    border-color: var(--gold);
+    color: var(--gold);
+    background: rgba(201,168,76,0.1);
+  }
+
+  /* Toggle */
+  .toggle-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 0;
+    border-top: 1px solid var(--border);
+  }
+
+  .toggle-label {
+    font-size: 13px;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .toggle-desc {
+    font-size: 11px;
+    color: var(--muted);
+    display: block;
+    margin-top: 2px;
+  }
+
+  .toggle {
+    width: 44px;
+    height: 24px;
+    background: var(--border);
+    border-radius: 12px;
+    position: relative;
+    cursor: pointer;
+    transition: background 0.2s;
+    flex-shrink: 0;
+  }
+
+  .toggle.on { background: var(--gold); }
+
+  .toggle::after {
+    content: '';
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    background: white;
+    border-radius: 50%;
+    top: 3px;
+    right: 3px;
+    transition: transform 0.2s;
+  }
+
+  .toggle.on::after { transform: translateX(-20px); }
+
+  /* Calculate button */
+  .calc-btn {
+    width: 100%;
+    padding: 16px;
+    background: var(--gold);
+    border: none;
+    border-radius: 10px;
+    color: var(--black);
+    font-family: 'Vazirmatn', sans-serif;
+    font-size: 15px;
+    font-weight: 900;
+    cursor: pointer;
+    transition: all 0.2s;
+    letter-spacing: 1px;
+    margin-top: 4px;
+  }
+
+  .calc-btn:hover { background: var(--gold-light); transform: translateY(-1px); }
+  .calc-btn:active { transform: translateY(0); }
+
+  /* Result */
+  .result-card {
+    background: linear-gradient(135deg, rgba(201,168,76,0.12), rgba(201,168,76,0.04));
+    border: 1px solid rgba(201,168,76,0.4);
+    border-radius: 14px;
+    padding: 22px 20px;
+    margin-top: 16px;
+    display: none;
+    animation: popIn 0.3s ease both;
+  }
+
+  .result-card.show { display: block; }
+
+  .result-main {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 16px;
+  }
+
+  .result-label {
+    font-size: 11px;
+    color: var(--gold-dim);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+
+  .result-value {
+    font-size: 32px;
+    font-weight: 900;
+    color: var(--gold);
+    line-height: 1;
+    direction: ltr;
+  }
+
+  .result-unit {
+    font-size: 13px;
+    color: var(--muted);
+    margin-right: 4px;
+    font-weight: 500;
+  }
+
+  .result-badge {
+    background: rgba(201,168,76,0.15);
+    border: 1px solid rgba(201,168,76,0.3);
+    border-radius: 20px;
+    padding: 6px 14px;
+    font-size: 12px;
+    color: var(--gold);
+    font-weight: 700;
+  }
+
+  .result-divider {
+    height: 1px;
+    background: rgba(201,168,76,0.2);
+    margin: 14px 0;
+  }
+
+  .result-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .result-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 13px;
+  }
+
+  .result-row-label { color: var(--muted); }
+  .result-row-val { color: var(--text); font-weight: 600; direction: ltr; }
+  .result-row-val.positive { color: #5EC97A; }
+  .result-row-val.warning { color: #E8834A; }
+
+  /* Peer sale tab specific */
+  .peer-info {
+    background: rgba(201,168,76,0.05);
+    border: 1px solid rgba(201,168,76,0.15);
+    border-radius: 8px;
+    padding: 12px 14px;
+    margin-bottom: 16px;
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.8;
+  }
+
+  .peer-info strong { color: var(--gold); }
+
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes popIn {
+    from { opacity: 0; transform: scale(0.96); }
+    to { opacity: 1; transform: scale(1); }
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="logo">
+    <span class="logo-crown">♛</span>
+    <span class="logo-text">Silent Rise</span>
+  </div>
+  <p class="subtitle">ماشین حساب قیمت‌گذاری بازی</p>
+</div>
+
+<div class="tabs">
+  <button class="tab active" onclick="switchTab('buy')">خرید از یوزر</button>
+  <button class="tab" onclick="switchTab('peer')">فروش به همکار</button>
+</div>
+
+<!-- BUY TAB -->
+<div id="tab-buy">
+  <div class="card">
+    <div class="card-title">پلتفرم</div>
+    <div class="platform-row">
+      <button class="platform-btn active" id="buy-ps4" onclick="selectPlatform('buy','ps4')">PS4</button>
+      <button class="platform-btn" id="buy-ps5" onclick="selectPlatform('buy','ps5')">PS5</button>
+    </div>
+
+    <div class="card-title">تقاضا</div>
+    <div class="demand-row">
+      <button class="demand-btn active" id="demand-high" onclick="selectDemand('high')">🔥 پرطرفدار</button>
+      <button class="demand-btn" id="demand-mid" onclick="selectDemand('mid')">📦 معمولی</button>
+      <button class="demand-btn" id="demand-low" onclick="selectDemand('low')">📉 کم‌تقاضا</button>
+    </div>
+
+    <div class="input-group">
+      <label class="input-label">کف قیمت دیوار تهران</label>
+      <div class="input-wrap">
+        <input class="input-field" id="buy-floor" type="number" placeholder="مثلاً ۷۲۰۰" />
+        <span class="input-unit">تومن</span>
+      </div>
+    </div>
+
+    <div class="toggle-row">
+      <div>
+        <span class="toggle-label">جعبه شکسته</span>
+        <span class="toggle-desc">کسر ۶۰۰ تومن</span>
+      </div>
+      <div class="toggle" id="broken-toggle" onclick="toggleBroken()"></div>
+    </div>
+
+    <button class="calc-btn" onclick="calcBuy()">محاسبه سقف خرید</button>
+  </div>
+
+  <div class="result-card" id="buy-result">
+    <div class="result-main">
+      <div>
+        <div class="result-label">سقف خرید</div>
+        <div class="result-value" id="buy-max">—<span class="result-unit">تومن</span></div>
+      </div>
+      <div class="result-badge" id="buy-ratio-badge">×۰.۷</div>
+    </div>
+    <div class="result-divider"></div>
+    <div class="result-rows">
+      <div class="result-row">
+        <span class="result-row-label">کف دیوار</span>
+        <span class="result-row-val" id="br-floor">—</span>
+      </div>
+      <div class="result-row">
+        <span class="result-row-label">ضریب</span>
+        <span class="result-row-val" id="br-ratio">—</span>
+      </div>
+      <div class="result-row" id="br-broken-row" style="display:none">
+        <span class="result-row-label">کسر جعبه</span>
+        <span class="result-row-val warning">− ۶۰۰</span>
+      </div>
+      <div class="result-row">
+        <span class="result-row-label">سود انتظاری فروش</span>
+        <span class="result-row-val positive" id="br-profit">—</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PEER TAB -->
+<div id="tab-peer" style="display:none">
+  <div class="card">
+    <div class="card-title">پلتفرم</div>
+    <div class="platform-row">
+      <button class="platform-btn active" id="peer-ps4" onclick="selectPlatform('peer','ps4')">PS4</button>
+      <button class="platform-btn" id="peer-ps5" onclick="selectPlatform('peer','ps5')">PS5</button>
+    </div>
+
+    <div class="peer-info">
+      فرمول فروش به همکار: <strong>قیمت خرید × ۱.۱۷</strong><br>
+      سود تو: ~۱۷٪ | مارجین همکار تا کف دیوار
+    </div>
+
+    <div class="input-group">
+      <label class="input-label">قیمت خرید تو</label>
+      <div class="input-wrap">
+        <input class="input-field" id="peer-cost" type="number" placeholder="مثلاً ۵۳۰۰" />
+        <span class="input-unit">تومن</span>
+      </div>
+    </div>
+
+    <div class="input-group">
+      <label class="input-label">کف دیوار (اختیاری — برای بررسی مارجین همکار)</label>
+      <div class="input-wrap">
+        <input class="input-field" id="peer-floor" type="number" placeholder="مثلاً ۷۲۰۰" />
+        <span class="input-unit">تومن</span>
+      </div>
+    </div>
+
+    <button class="calc-btn" onclick="calcPeer()">محاسبه قیمت همکار</button>
+  </div>
+
+  <div class="result-card" id="peer-result">
+    <div class="result-main">
+      <div>
+        <div class="result-label">قیمت به همکار</div>
+        <div class="result-value" id="peer-price">—<span class="result-unit">تومن</span></div>
+      </div>
+      <div class="result-badge">× ۱.۱۷</div>
+    </div>
+    <div class="result-divider"></div>
+    <div class="result-rows">
+      <div class="result-row">
+        <span class="result-row-label">قیمت خرید تو</span>
+        <span class="result-row-val" id="pr-cost">—</span>
+      </div>
+      <div class="result-row">
+        <span class="result-row-label">سود تو</span>
+        <span class="result-row-val positive" id="pr-profit">—</span>
+      </div>
+      <div class="result-row" id="pr-margin-row" style="display:none">
+        <span class="result-row-label">مارجین همکار</span>
+        <span class="result-row-val positive" id="pr-margin">—</span>
+      </div>
+      <div class="result-row" id="pr-warn-row" style="display:none">
+        <span class="result-row-label warning" style="color:#E8834A">⚠️ مارجین همکار کم است</span>
+        <span class="result-row-val warning" id="pr-warn">—</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  let currentTab = 'buy';
+  let buyPlatform = 'ps4';
+  let peerPlatform = 'ps4';
+  let demand = 'high';
+  let brokenBox = false;
+
+  const demandRatio = { high: 0.7, mid: 0.6, low: 0.5 };
+  const demandLabel = { high: '× ۰.۷', mid: '× ۰.۶', low: '× ۰.۵' };
+
+  function switchTab(tab) {
+    currentTab = tab;
+    document.querySelectorAll('.tab').forEach((t, i) => {
+      t.classList.toggle('active', (i === 0 && tab === 'buy') || (i === 1 && tab === 'peer'));
+    });
+    document.getElementById('tab-buy').style.display = tab === 'buy' ? 'block' : 'none';
+    document.getElementById('tab-peer').style.display = tab === 'peer' ? 'block' : 'none';
+  }
+
+  function selectPlatform(tab, p) {
+    if (tab === 'buy') {
+      buyPlatform = p;
+      document.getElementById('buy-ps4').classList.toggle('active', p === 'ps4');
+      document.getElementById('buy-ps5').classList.toggle('active', p === 'ps5');
+    } else {
+      peerPlatform = p;
+      document.getElementById('peer-ps4').classList.toggle('active', p === 'ps4');
+      document.getElementById('peer-ps5').classList.toggle('active', p === 'ps5');
+    }
+  }
+
+  function selectDemand(d) {
+    demand = d;
+    ['high','mid','low'].forEach(x => {
+      document.getElementById('demand-'+x).classList.toggle('active', x === d);
+    });
+  }
+
+  function toggleBroken() {
+    brokenBox = !brokenBox;
+    document.getElementById('broken-toggle').classList.toggle('on', brokenBox);
+  }
+
+  function fmt(n) {
+    return n.toLocaleString('fa-IR');
+  }
+
+  function calcBuy() {
+    const floor = parseFloat(document.getElementById('buy-floor').value);
+    if (!floor || floor <= 0) { alert('کف دیوار رو وارد کن'); return; }
+
+    const ratio = demandRatio[demand];
+    let max = Math.round(floor * ratio);
+    if (brokenBox) max -= 600;
+    if (max < 0) max = 0;
+
+    const expectedProfit = Math.round(floor - max);
+
+    document.getElementById('buy-max').innerHTML = fmt(max) + '<span class="result-unit"> تومن</span>';
+    document.getElementById('buy-ratio-badge').textContent = demandLabel[demand];
+    document.getElementById('br-floor').textContent = fmt(floor) + ' تومن';
+    document.getElementById('br-ratio').textContent = demandLabel[demand];
+    document.getElementById('br-profit').textContent = '+ ' + fmt(expectedProfit) + ' تومن';
+    document.getElementById('br-broken-row').style.display = brokenBox ? 'flex' : 'none';
+
+    const r = document.getElementById('buy-result');
+    r.classList.remove('show');
+    setTimeout(() => r.classList.add('show'), 10);
+  }
+
+  function calcPeer() {
+    const cost = parseFloat(document.getElementById('peer-cost').value);
+    const floor = parseFloat(document.getElementById('peer-floor').value);
+    if (!cost || cost <= 0) { alert('قیمت خرید رو وارد کن'); return; }
+
+    const price = Math.round(cost * 1.17);
+    const profit = price - cost;
+
+    document.getElementById('peer-price').innerHTML = fmt(price) + '<span class="result-unit"> تومن</span>';
+    document.getElementById('pr-cost').textContent = fmt(cost) + ' تومن';
+    document.getElementById('pr-profit').textContent = '+ ' + fmt(profit) + ' تومن';
+
+    const marginRow = document.getElementById('pr-margin-row');
+    const warnRow = document.getElementById('pr-warn-row');
+
+    if (floor && floor > 0) {
+      const margin = floor - price;
+      if (margin >= 500) {
+        marginRow.style.display = 'flex';
+        warnRow.style.display = 'none';
+        document.getElementById('pr-margin').textContent = fmt(margin) + ' تومن';
+      } else {
+        marginRow.style.display = 'none';
+        warnRow.style.display = 'flex';
+        document.getElementById('pr-warn').textContent = fmt(margin) + ' تومن';
+      }
+    } else {
+      marginRow.style.display = 'none';
+      warnRow.style.display = 'none';
+    }
+
+    const r = document.getElementById('peer-result');
+    r.classList.remove('show');
+    setTimeout(() => r.classList.add('show'), 10);
+  }
+</script>
+</body>
+</html>
